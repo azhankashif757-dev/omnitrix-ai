@@ -1,0 +1,9 @@
+{
+  "name": "omnitrix",
+  "version": "1.0.0",
+  "description": "Omnitrix - an AI chat app powered by Gemini, created by Abdul Mutaal",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.19.2" }
+}
