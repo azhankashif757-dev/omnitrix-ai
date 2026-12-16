@@ -153,12 +153,16 @@ async function ask(text){
   input.value = ""; resize();
   const typing = add("bot", '<span class="typing" aria-label="Omnitrix is typing"><i></i><i></i><i></i></span>');
   try{
-    const r = await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});
-    const data = await r.json();
-    typing.remove();
-    if(!r.ok) throw new Error(data.error || "Something went wrong.");
-    history.push({role:"model", text:data.reply});
-    add("bot", md(data.reply));
+  const r = await fetch("/api/chat", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ messages: history })
+});
+const raw = await r.text();
+let data = {};
+try { data = JSON.parse(raw); } catch (_) {}
+if (!r.ok) throw new Error(data.error || `HTTP ${r.status}: ${raw.slice(0, 120)}`);
+if (!data.reply) throw new Error("Empty reply from server.");
   }catch(e){
     typing.remove();
     history.pop(); // let the user retry the same message
